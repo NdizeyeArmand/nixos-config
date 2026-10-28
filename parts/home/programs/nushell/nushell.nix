@@ -1,4 +1,11 @@
-{ ... }:
+{ config, lib, pkgs, ... }:
+let
+  appimageShims = pkgs.writeShellScriptBin "firefox" ''
+    unset LD_LIBRARY_PATH GTK_PATH GTK_DATA_PREFIX GTK_EXE_PREFIX \
+          GTK_IM_MODULE_FILE GDK_PIXBUF_MODULE_FILE GIO_MODULE_DIR APPDIR
+    exec ${lib.getExe config.programs.firefox.finalPackage} "$@"
+  '';
+in
 {
   programs.nushell = {
     enable = true;
@@ -99,6 +106,12 @@
             cd $cwd
           }
           rm -f $tmp
+        }
+      }
+
+      def --wrapped appimage [...rest] {
+        with-env { PATH: ($env.PATH | prepend "${appimageShims}/bin") } {
+          ^nix run nixpkgs#appimage-run -- ...$rest
         }
       }
 

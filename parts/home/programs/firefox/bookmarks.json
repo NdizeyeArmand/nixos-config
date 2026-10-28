@@ -343,6 +343,10 @@
             {
               "name": "SIGCHLD. Signal handling at DuckDuckGo",
               "url": "https://duckduckgo.com/?t=ffab&q=SIGCHLD.+Signal+handling&ia=web"
+            },
+            {
+              "name": "I just reached round 210 on Modus Pwnage!",
+              "url": "https://modus-pwnage.whyzaya.chatgpt.site/s/6cf8b4f8-7add-4582-b8b8-616af0dad755?v=15"
             }
           ]
         },
@@ -8059,6 +8063,10 @@
         {
           "name": "general-chess-discussion/analysis-of-lichess-cheating-detection-with-machine-learning-ml-a-mis-use-of-ml--doesnt-work at DuckDuckGo",
           "url": "https://duckduckgo.com/?t=ffab&q=general-chess-discussion%2Fanalysis-of-lichess-cheating-detection-with-machine-learning-ml-a-mis-use-of-ml--doesnt-work&ia=web"
+        },
+        {
+          "name": "LiveChess Cloud beta",
+          "url": "https://www.livechesscloud.com/"
         }
       ]
     },
@@ -11757,10 +11765,6 @@
         {
           "name": "jury nullification | Wex | US Law | LII / Legal Information Institute",
           "url": "https://www.law.cornell.edu/wex/jury_nullification"
-        },
-        {
-          "name": "OWASP at DuckDuckGo",
-          "url": "https://duckduckgo.com/?t=ffab&q=OWASP&ia=web"
         }
       ]
     }
