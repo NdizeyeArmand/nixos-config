@@ -1,5 +1,11 @@
 { config, ... }:
-
+let
+  userSecret = envName: {
+    owner = "armand";
+    mode = "0600";
+    path = "${config.users.users.armand.home}/.secrets/${envName}";
+  };
+in
 {
   sops = {
     defaultSopsFile = ../../secrets/secrets.env;
@@ -25,12 +31,9 @@
         path = "${config.users.users.armand.home}/.ssh/id_ed25519";
         mode = "0600";
       };
-      anthropic_key = {
+      anthropic_key = userSecret "ANTHROPIC_API_KEY" // {
         sopsFile = ../../secrets/anthropic_key.enc;
         format = "binary";
-        owner = "armand";
-        mode = "0600";
-        path = "${config.users.users.armand.home}/.secrets/anthropic_key";
       };
       cargo_registry_token = {
         sopsFile = ../../secrets/cargo_registry_token.enc;
@@ -42,7 +45,17 @@
       speech_key = { };
       speech_region = { };
       azure_openai_key = { };
-      azure_openai_endpoint = { };
+      azure_openai_endpoint = {
+        key = "AZURE_OPENAI_ENDPOINT";
+        owner = "armand";
+        mode = "0600";
+        path = "${config.users.users.armand.home}/.secrets/AZURE_OPENAI_ENDPOINT";
+      };
+
+      # speech_key = userSecret "SPEECH_KEY";
+      # speech_region = userSecret "SPEECH_REGION";
+      # azure_openai_key = userSecret "AZURE_OPENAI_KEY";
+      # azure_openai_endpoint = userSecret "AZURE_OPENAI_ENDPOINT";
     };
   };
 }

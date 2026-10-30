@@ -3,7 +3,6 @@
 }:
 {
   imports = [
-    # ./aider
     ./carapace
     ./discord
     ./firefox

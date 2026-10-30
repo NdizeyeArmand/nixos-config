@@ -112,8 +112,6 @@ in
     # Coding
     zellij # Terminal workspace with batteries included
     curl
-    aider-chat-with-playwright
-    azure-cli
     # claude-code # Agentic coding tool
 
     # Misc
