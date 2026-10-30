@@ -215,7 +215,7 @@ in
     Service = {
       Type = "oneshot";
       ExecStartPre = "${pkgs.coreutils}/bin/sleep 10";
-      ExecStart = "${pkgs.nushell}/bin/nu %h/dotfiles/parts/home/programs/firefox/scripts/ff-bookmarks-live.nu --out %h/dotfiles/parts/home/programs/firefox/bookmarks.json";
+      ExecStart = "${pkgs.nushell}/bin/nu %h/dotfiles/parts/home/programs/firefox/scripts/ff-bookmarks-live.nu --profile %h/.mozilla/firefox/profile_0 --out %h/dotfiles/parts/home/programs/firefox/bookmarks.json";
       Environment = "HOME=%h";
     };
   };
