@@ -347,6 +347,18 @@
             {
               "name": "I just reached round 210 on Modus Pwnage!",
               "url": "https://modus-pwnage.whyzaya.chatgpt.site/s/6cf8b4f8-7add-4582-b8b8-616af0dad755?v=15"
+            },
+            {
+              "name": "get | Nushell",
+              "url": "https://www.nushell.sh/commands/docs/get.html"
+            },
+            {
+              "name": "default | Nushell",
+              "url": "https://www.nushell.sh/commands/docs/default.html"
+            },
+            {
+              "name": "Special Variables | Nushell",
+              "url": "https://www.nushell.sh/book/special_variables.html#nu"
             }
           ]
         },

@@ -1,6 +1,6 @@
 { config, lib, pkgs, ... }:
 let
-  dotfiles = "git+file:///home/armand/dotfiles";
+  dotfiles = "git+file://${config.home.homeDirectory}/dotfiles";
   appimageShims = pkgs.writeShellScriptBin "firefox" ''
     unset LD_LIBRARY_PATH GTK_PATH GTK_DATA_PREFIX GTK_EXE_PREFIX \
           GTK_IM_MODULE_FILE GDK_PIXBUF_MODULE_FILE GIO_MODULE_DIR APPDIR
@@ -14,27 +14,18 @@ in
     extraEnv = ''
     $env.PATH = ($env.PATH | prepend ($env.HOME | path join ".cargo" "bin"))
     $env.EDITOR = "hx"
+    $env.PKMS_DIR = ($env.PATH | prepend ($env.HOME | path join "Documents" "PKMS"))
     $env.SOPS_AGE_KEY_CMD = "ssh-to-age -private-key -i /home/armand/.ssh/id_ed25519"
 
     '';
     extraConfig = ''
-      use std/config *
-      if ("~/.cache/stf/completions.nu" | path expand | path exists) {
-          use ~/.cache/stf/completions.nu *
+      const stf_completions = if ($nu.home-dir | path join ".cache" "stf" "completions.nu" | path exists) {
+        $nu.home-dir | path join ".cache" "stf" "completions.nu"
+      } else {
+        null
       }
-
-      $env.config.hooks.env_change.PWD = $env.config.hooks.env_change.PWD? | default []
-
-      $env.config.hooks.env_change.PWD ++= [{||
-        if (which direnv | is-empty) {
-          # If direnv isn't installed, do nothing
-          return
-        }
-
-        direnv export json | from json | default {} | load-env
-        # If direnv changes the PATH, it will become a string and we need to re-convert it to a list
-        $env.PATH = do (env-conversions).path.from_string $env.PATH
-      }]
+      
+      use $stf_completions *
 
       $env.config.buffer_editor = "hx"
       $env.config.show_banner = false
@@ -87,9 +78,9 @@ in
       def --env y [...args: string] {
         if ("ZELLIJ" in $env) {
           if (which foot | is-not-empty) {
-            ^foot -e yazi ...$args &
+            job spawn { ^foot -e yazi ...$args }
           } else {
-            ^ghostty -e yazi ...$args &
+            job spawn { ^ghostty -e yazi ...$args }
           }
         } else {
           let tmp = (mktemp -t "yazi-cwd.XXXXX")
@@ -119,43 +110,49 @@ in
         with-env $secrets { run-external $rest.0 ...($rest | skip 1) }
       }
 
-      def dvt [
-        template: string  # Template name (python, rust, etc.)
+      def --env dvt [
+        template: string  # Template name or short form (python, rust, p, r, ts, etc.)
         name?: string     # Optional project name
       ] {
-        let project_name = ($name | default "my-project")
-        let template_lower = ($template | str lowercase)
-
-        let template_path = match $template_lower { # ← Match against user input
-          "elm" | "e" => "${dotfiles}#elm",
-          "go" | "g" => "${dotfiles}#go",          
-          "haskell" | "h" => "${dotfiles}#haskell",
-          "java" | "j" => "${dotfiles}#java",
-          "rust" | "r" => "${dotfiles}#rust",
-          "typst" | "t" => "${dotfiles}#typst",
-          "typescript" | "ts" => "${dotfiles}#typescript",          
-          "javascript" | "js" => "${dotfiles}#javascript",          
-          _ => {
-            print $"Unknown template: ($template_lower)"
-            print "Available: elm, go, haskell, java, javascript, rust, typescript, typst"
-            return
-          }
+        let names = [elm go haskell java javascript rust typescript typst]
+        let short = {e: elm, g: go, h: haskell, j: java, js: javascript, r: rust, ts: typescript, t: typst}
+        
+        let key = ($template | str lowercase)
+        let chosen = if $key in $names { $key } else { $short | get -o $key }
+        if $chosen == null {
+          print $"Unknown template: ($template)"
+          print $"Available: (names | str join ', ')"
+          return
         }
 
+        let project_name = ($name | default "my-project")
         mkdir $project_name
         cd $project_name
-        nix flake init -t $template_path
+        nix flake init -t $"${dotfiles}#($chosen)"
         direnv allow
-        print $"✅ Project ($project_name) initialized with ($template_lower)"
+        print $"✅ Project ($project_name) initialized with ($chosen)"
       }
 
       def find-pkms [] {
+          let explicit = ($env | get -o PKMS_DIR)
+          if $explicit != null and ($explicit | path type) == "dir" { return $explicit }
+
+          let cache = ($nu.cache-dir | path join "pkms-path")
+          if ($cache | path exists) {
+            let cached = (open --raw $cache | str trim)
+            if ($cached | path type) == "dir" { return $cached }
+          }
+          
           let name = ($env | get -o PKMS_NAME | default "PKMS")
-          let results = (
-              glob $"($env.HOME)/**/($name)" --depth 5
-              | where { |p| ($p | path type) == "dir" }
+          let found = (
+            glob $"($env.HOME)/**/($name)" --depth 5
+            | where {|p| ($p | path type) == "dir" }
+            | get -o 0
           )
-          if ($results | is-empty) { null } else { $results | first }
+          if $found == null { return null }
+          mkdir ($cache | path dirname)
+          $found | save --force $cache
+          $found
       }
 
       def parse-fm [file: string] {
@@ -168,6 +165,7 @@ in
       }
 
       def f [...terms: string] {
+          
           if ($terms | is-empty) {
               print "Usage: f <term> [term2 ...]"
               print "Quoted phrases: f 'international law' extradition"
@@ -180,10 +178,9 @@ in
             return
           }
 
-          let seed = (try { rg -ilF ($terms | first) $pkms | lines } catch { [] })
+          let seed = (try { rg -ilF --glob '*.md' ($terms | first) $pkms | lines } catch { [] })
 
           $seed
-          | where { |f| $f | str ends-with ".md" }
           | each { |f|
               let term_hits = (
                   $terms | each { |t| try { rg -icF $t $f | into int } catch { 0 } }
@@ -193,14 +190,18 @@ in
           | where { |r| $r.term_hits | all { |h| $h > 0 } }
           | each { |r|
               let fm    = (parse-fm $r.f)
-              let tags  = ($fm | get -o tags | default [])
+              let raw_tags  = ($fm | get -o tags | default [])
+              let tags  = (
+                (if ($raw_tags | describe | str starts-with "list") { $raw_tags } else { [$raw_tags] })
+                | each { into string }
+              )
               {
                   file:       ($r.f | path relative-to $pkms)
                   title:      ($fm | get -o title | default ($r.f | path basename))
                   tags:       $tags
                   hits:       ($r.term_hits | math sum)
                   matched_in: (
-                      if ($terms | any { |t| $tags | any { |tag| $tag =~ $t } })
+                      if ($terms | any { |t| $tags | any { |tag| str contains --ignore-case $t } })
                       { "tags+content" } else { "content only" }
                   )
               }

@@ -2,6 +2,6 @@
 {
   programs.carapace = {
     enable = true;
-    enableNushellIntegration = true;
+    enableNushellIntegration = false;
   };
 }
