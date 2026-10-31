@@ -30,8 +30,8 @@
             packages = with pkgs; [
               pkgs.nodejs
               pkgs.corepack
-              pkgs.nodePackages.typescript
-              pkgs.nodePackages.typescript-language-server
+              typescript
+              typescript-language-server
             ];
           };
         }
