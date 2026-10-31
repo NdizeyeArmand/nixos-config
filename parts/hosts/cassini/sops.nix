@@ -1,10 +1,22 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
+  home = config.users.users.armand.home;
+
   userSecret = envName: {
     owner = "armand";
     mode = "0600";
-    path = "${config.users.users.armand.home}/.secrets/${envName}";
+    path = "${home}/.secrets/${envName}";
   };
+
+  userSecretsFromYaml = sopsFile: names:
+    lib.genAttrs names (name: {
+      inherit sopsFile;
+      format = "yaml";
+      key = name;
+      owner = "armand";
+      mode = "0400";
+      path = "${home}/.secrets/${name}";
+    });
 in
 {
   sops = {
@@ -28,7 +40,7 @@ in
         sopsFile = ../../secrets/ssh_private_key.enc;
         format = "binary";
         owner = "armand";
-        path = "${config.users.users.armand.home}/.ssh/id_ed25519";
+        path = "${home}/.ssh/id_ed25519";
         mode = "0600";
       };
       anthropic_key = userSecret "ANTHROPIC_API_KEY" // {
@@ -40,22 +52,14 @@ in
         format = "binary";
         owner = "armand";
         mode = "0600";
-        path = "${config.users.users.armand.home}/.cargo/credentials.toml";
+        path = "${home}/.cargo/credentials.toml";
       };
-      speech_key = { };
-      speech_region = { };
-      azure_openai_key = { };
-      azure_openai_endpoint = {
-        key = "AZURE_OPENAI_ENDPOINT";
-        owner = "armand";
-        mode = "0600";
-        path = "${config.users.users.armand.home}/.secrets/AZURE_OPENAI_ENDPOINT";
-      };
-
-      # speech_key = userSecret "SPEECH_KEY";
-      # speech_region = userSecret "SPEECH_REGION";
-      # azure_openai_key = userSecret "AZURE_OPENAI_KEY";
-      # azure_openai_endpoint = userSecret "AZURE_OPENAI_ENDPOINT";
-    };
+      }
+      // userSecretsFromYaml ../../secrets/app.yaml [
+        "SPEECH_KEY"
+        "SPEECH_REGION"
+        "AZURE_OPENAI_KEY"
+        "AZURE_OPENAI_ENDPOINT"
+      ];
   };
 }

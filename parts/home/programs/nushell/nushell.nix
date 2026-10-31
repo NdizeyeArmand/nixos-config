@@ -14,7 +14,7 @@ in
     extraEnv = ''
     $env.PATH = ($env.PATH | prepend ($env.HOME | path join ".cargo" "bin"))
     $env.EDITOR = "hx"
-    $env.PKMS_DIR = ($env.PATH | prepend ($env.HOME | path join "Documents" "PKMS"))
+    $env.PKMS_DIR = ($env.HOME | path join "Documents" "PKMS")
     $env.SOPS_AGE_KEY_CMD = "ssh-to-age -private-key -i /home/armand/.ssh/id_ed25519"
 
     '';
