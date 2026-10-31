@@ -34,6 +34,8 @@ in
         restartUnits = [ "NetworkManager.service" ];
       };
       user_creds = {
+        sopsFile = ../../secrets/user_creds.enc;
+        format = "binary";
         neededForUsers = true;
       };
       ssh_private_key = {
