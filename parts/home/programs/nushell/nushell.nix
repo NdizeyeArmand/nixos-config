@@ -1,5 +1,6 @@
 { config, lib, pkgs, ... }:
 let
+  dotfiles = "git+file:///home/armand/dotfiles";
   appimageShims = pkgs.writeShellScriptBin "firefox" ''
     unset LD_LIBRARY_PATH GTK_PATH GTK_DATA_PREFIX GTK_EXE_PREFIX \
           GTK_IM_MODULE_FILE GDK_PIXBUF_MODULE_FILE GIO_MODULE_DIR APPDIR
@@ -9,21 +10,12 @@ in
 {
   programs.nushell = {
     enable = true;
+    loadSessionVariables = true;
     extraEnv = ''
     $env.PATH = ($env.PATH | prepend ($env.HOME | path join ".cargo" "bin"))
     $env.EDITOR = "hx"
     $env.SOPS_AGE_KEY_CMD = "ssh-to-age -private-key -i /home/armand/.ssh/id_ed25519"
-    $env.ANTHROPIC_API_KEY = (open /home/armand/.secrets/anthropic_key | str trim)
 
-    if ($env.HOME | path join '.secrets' | path exists) {
-      ls ($env.HOME | path join '.secrets')
-        | where type == file
-        | each { |f|
-            { ($f.name | path basename): (open $f.name | str trim) }
-          }
-        | into record   # merges list of single-key records → one record
-        | load-env      # loads the whole record into env at outer scope
-    }
     '';
     extraConfig = ''
       use std/config *
@@ -66,7 +58,8 @@ in
           $spans | skip 1 | zoxide query -l ...$in | lines | where {|x| $x != $env.PWD}
       }
 
-      let multiple_completers = {|spans|
+      let multiple_completers = {|place|
+          let spans = $place.command
           # alias fixer start
           let expanded_alias = scope aliases
           | where name == $spans.0
@@ -82,10 +75,10 @@ in
           # alias fixer end
 
           match $spans.0 {
-            __zoxide_z | __zoxide_zi => $zoxide_completer
             stf => null
-            _ => $carapace_completer
-          } | do $in $spans
+            __zoxide_z | __zoxide_zi => (do $zoxide_completer $spans)
+            _ => (do $carapace_completer $spans)
+          }
       }
 
       # NOW set the completer to use the variable
@@ -115,25 +108,36 @@ in
         }
       }
 
+      def --wrapped with-secrets [...rest] {
+        let dir = ($env.HOME | path join '.secrets')
+        let secrets = if ($dir | path exists) {
+          ls $dir
+          | where type in ["file" "symlink"]
+          | each { |f| { ($f.name | path basename): (open --raw $f.name | str trim) } }
+          | into record
+        } else { {} }
+        with-env $secrets { run-external $rest.0 ...($rest | skip 1) }
+      }
+
       def dvt [
         template: string  # Template name (python, rust, etc.)
         name?: string     # Optional project name
       ] {
         let project_name = ($name | default "my-project")
-        let template_lower = ($template | str downcase)
+        let template_lower = ($template | str lowercase)
 
         let template_path = match $template_lower { # ← Match against user input
-          "elm" | "e" => "git+file:///home/armand/dotfiles#elm",
-          "go" | "g" => "git+file:///home/armand/dotfiles#go",          
-          "haskell" | "h" => "git+file:///home/armand/dotfiles#haskell",
-          "java" | "j" => "git+file:///home/armand/dotfiles#java",
-          "rust" | "r" => "git+file:///home/armand/dotfiles#rust",
-          "typst" | "t" => "git+file:///home/armand/dotfiles#typst",
-          "typescript" | "ts" => "git+file:///home/armand/dotfiles#typescript",          
-          "javascript" | "js" => "git+file:///home/armand/dotfiles#javascript",          
+          "elm" | "e" => "${dotfiles}#elm",
+          "go" | "g" => "${dotfiles}#go",          
+          "haskell" | "h" => "${dotfiles}#haskell",
+          "java" | "j" => "${dotfiles}#java",
+          "rust" | "r" => "${dotfiles}#rust",
+          "typst" | "t" => "${dotfiles}#typst",
+          "typescript" | "ts" => "${dotfiles}#typescript",          
+          "javascript" | "js" => "${dotfiles}#javascript",          
           _ => {
             print $"Unknown template: ($template_lower)"
-            print "Available: elm, go, haskell, java,, javascript, rust, typescript, typst"
+            print "Available: elm, go, haskell, java, javascript, rust, typescript, typst"
             return
           }
         }
