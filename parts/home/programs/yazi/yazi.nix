@@ -7,70 +7,70 @@
       opener = {
         edit = [
           {
-            run = ''hx "$@"'';
+            run = "hx %s";
             block = true;
           }
         ];
         text = [
           {
-            run = ''hx "$@"'';
+            run = "hx %s";
             block = true;
           }
         ];
         image = [
           {
-            run = ''swayimg "$@"'';
+            run = "swayimg %s";
             orphan = true;
           }
         ];
         video = [
           {
-            run = ''vlc "$@"'';
+            run = "vlc %s";
             orphan = true;
           }
         ];
         pdf = [
           {
-            run = ''zathura "$@"'';
+            run = "zathura %s";
             orphan = true;
           }
         ];
         audio = [
           {
-            run = ''vlc "$@"'';
+            run = "vlc %s";
             orphan = true;
           }
         ];
       };
 
       open = {
-        rules = [
+        prepend_rules = [
           {
-            name = "*.jsx";
+            url = "*.jsx";
             use = "edit";
           }
           {
-            name = "*.json";
+            url = "*.json";
             use = "edit";
           }
           {
-            name = "*.md";
+            url = "*.md";
             use = "edit";
           }
           {
-            name = "*.js";
+            url = "*.js";
             use = "edit";
           }
           {
-            name = "*.ts";
+            url = "*.ts";
             use = "edit";
           }
           {
-            name = "*.tsx";
+            url = "*.tsx";
             use = "edit";
           }
           {
-            name = "*.php";
+            url = "*.php";
             use = "edit";
           }
           {
@@ -110,8 +110,6 @@
             mime = "audio/*";
             use = "audio";
           }
-
-          { mime = "*"; use = "edit"; }
         ];
       };
 
@@ -122,7 +120,7 @@
             run = "glow";
           }
           {
-            name = "*.md";
+            url = "*.md";
             run = "glow";
           }
         ];

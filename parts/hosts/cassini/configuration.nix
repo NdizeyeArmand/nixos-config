@@ -204,6 +204,7 @@
     polarity = "dark";
     base16Scheme = "${pkgs.base16-schemes}/share/themes/ocean.yaml";
     targets.qt.enable = false;
+    # stylix.targets.yazi.enable = false;
   };
 
   environment = {
