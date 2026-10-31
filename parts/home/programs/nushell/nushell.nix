@@ -31,6 +31,7 @@ in
 
       $env.config.buffer_editor = "hx"
       $env.config.show_banner = false
+      $env.config.rm.always_trash = true
       $env.config.completions.case_sensitive = false
       $env.config.completions.quick = true
       $env.config.completions.partial = true
@@ -91,7 +92,7 @@ in
           if $cwd != "" and $cwd != $env.PWD {
             cd $cwd
           }
-          rm -f $tmp
+          rm -p -f $tmp
         }
       }
 

@@ -90,6 +90,7 @@ in
     glow
     yaziChooser
     libreoffice
+    trash-cli
 
     # Niri essentials
     swaybg # Wallpaper
