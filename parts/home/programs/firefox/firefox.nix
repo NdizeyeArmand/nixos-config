@@ -1,4 +1,4 @@
-{ inputs, lib, ... }:
+{ config, inputs, lib, ... }:
 let
 	bookmarkData = lib.importJSON ./bookmarks.json;
 	
@@ -48,12 +48,12 @@ let
 	};    	
 in
 {
-	home.file.".mozilla/firefox/profile_1/chrome" = {
+	home.file."${config.programs.firefox.configPath}/profile_1/chrome" = {
 	  source = "${inputs.firefox-css}/chrome";
 	  recursive = true;
 	};
 
-	home.file.".mozilla/firefox/profile_1/chrome/userChrome.css" = {
+	home.file."${config.programs.firefox.configPath}/profile_1/chrome/userChrome.css" = {
 		text = ''
 	  @import url(tab_close_button_always_on_hover.css);
 		@import url(tab_loading_progress_throbber.css);
@@ -92,6 +92,7 @@ in
 
   programs.firefox = {
     enable = true;
+		configPath = ".mozilla/firefox";
 
     policies = {
 			  DefaultDownloadDirectory = "\${home}/Downloads";    	
@@ -113,7 +114,7 @@ in
 					Search = true;
 					TopSites = false;
 					SponsoredTopSites = false;
-					Highlights = false;
+					# Highlights = false;
 					Pocket = false;
 					Snippets = false;
 					Locked = true;
