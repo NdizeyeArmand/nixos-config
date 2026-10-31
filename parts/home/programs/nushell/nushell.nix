@@ -19,13 +19,15 @@ in
 
     '';
     extraConfig = ''
-      const stf_completions = if ($nu.home-dir | path join ".cache" "stf" "completions.nu" | path exists) {
-        $nu.home-dir | path join ".cache" "stf" "completions.nu"
-      } else {
-        null
-      }
+      const stf_completions = (
+        if ($nu.home-dir | path join ".cache" "stf" "completions.nu" | path exists) {
+          $nu.home-dir | path join ".cache" "stf" "completions.nu"
+        } else {
+          null
+        }
+      )
       
-      use $stf_completions *
+      source $stf_completions
 
       $env.config.buffer_editor = "hx"
       $env.config.show_banner = false
@@ -110,18 +112,48 @@ in
         with-env $secrets { run-external $rest.0 ...($rest | skip 1) }
       }
 
+      const dvt_templates = {
+        elm: [e]
+        go: [g]
+        haskell: [h]
+        java: [j]
+        javascript: [js]
+        rust: [r]
+        typescript: [ts]
+        typst: [t]
+      }
+
+      def "nu-complete dvt" [] {
+        $dvt_templates
+        | transpose name shorts
+        | each {|r|
+          [{ value: $r.name, description: $"short: ($r.shorts | str join ', ')" }]
+          | append ($r.shorts | each {|s| { value: $s, description: $"= ($r.name)" } })
+        }
+        | flatten
+      }
+
+      # Scaffold a new project from one of my flake templates
+      #
+      # Templates (short forms in brackets):
+      #   elm [e]          go [g]           haskell [h]      java [j]
+      #   javascript [js]  rust [r]         typescript [ts]  typst [t]
+      #
+      # Tab completion lists every name and short form.
       def --env dvt [
-        template: string  # Template name or short form (python, rust, p, r, ts, etc.)
+        template: string@"nu-complete dvt"  # Template name or short form (typst, rust, t, r, ts, etc.)
         name?: string     # Optional project name
       ] {
-        let names = [elm go haskell java javascript rust typescript typst]
-        let short = {e: elm, g: go, h: haskell, j: java, js: javascript, r: rust, ts: typescript, t: typst}
-        
         let key = ($template | str lowercase)
-        let chosen = if $key in $names { $key } else { $short | get -o $key }
+        let chosen = (
+          $dvt_templates
+          | transpose name shorts
+          | where {|r| $r.name == $key or $key in $r.shorts }
+          | get -o 0.name 
+        ) 
         if $chosen == null {
-          print $"Unknown template: ($template)"
-          print $"Available: (names | str join ', ')"
+          print $"Unknown template: ($key)"
+          print $"Available: ($dvt_templates | columns | str join ', ')"
           return
         }
 
