@@ -6,6 +6,12 @@ let
           GTK_IM_MODULE_FILE GDK_PIXBUF_MODULE_FILE GIO_MODULE_DIR APPDIR
     exec ${lib.getExe config.programs.firefox.finalPackage} "$@"
   '';
+
+  appimage-run' = pkgs.appimage-run.override {
+    extraPkgs = p: [
+      p.libgpg-error
+    ];
+  };
 in
 {
   programs.nushell = {
@@ -98,7 +104,7 @@ in
 
       def --wrapped appimage [...rest] {
         with-env { PATH: ($env.PATH | prepend "${appimageShims}/bin") } {
-          ^nix run nixpkgs#appimage-run -- ...$rest
+          ^${lib.getExe appimage-run'} ...$rest
         }
       }
 

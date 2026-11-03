@@ -359,6 +359,14 @@
             {
               "name": "Special Variables | Nushell",
               "url": "https://www.nushell.sh/book/special_variables.html#nu"
+            },
+            {
+              "name": "Triumviratus — Human-Written or AI-Generated? A Source Read",
+              "url": "https://whittingtonchess.com/triumviratus-analysis/"
+            },
+            {
+              "name": "Bayesian Elo Rating",
+              "url": "https://www.remi-coulom.fr/Bayesian-Elo/"
             }
           ]
         },
@@ -8079,6 +8087,22 @@
         {
           "name": "LiveChess Cloud beta",
           "url": "https://www.livechesscloud.com/"
+        },
+        {
+          "name": "ICGA Tournaments",
+          "url": "https://www.game-ai-forum.org/icga-tournaments/"
+        },
+        {
+          "name": "Crazy Sensei",
+          "url": "https://www.crazy-sensei.com/"
+        },
+        {
+          "name": "World Computer Chess Championship - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/World_Computer_Chess_Championship"
+        },
+        {
+          "name": "Top Chess Engine Championship - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Top_Chess_Engine_Championship"
         }
       ]
     },
