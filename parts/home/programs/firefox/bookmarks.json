@@ -361,12 +361,8 @@
               "url": "https://www.nushell.sh/book/special_variables.html#nu"
             },
             {
-              "name": "Triumviratus — Human-Written or AI-Generated? A Source Read",
-              "url": "https://whittingtonchess.com/triumviratus-analysis/"
-            },
-            {
-              "name": "Bayesian Elo Rating",
-              "url": "https://www.remi-coulom.fr/Bayesian-Elo/"
+              "name": "MinGW - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/MinGW"
             }
           ]
         },
@@ -8089,20 +8085,36 @@
           "url": "https://www.livechesscloud.com/"
         },
         {
-          "name": "ICGA Tournaments",
-          "url": "https://www.game-ai-forum.org/icga-tournaments/"
+          "name": "Studies: Staff Picks • lichess.org",
+          "url": "https://lichess.org/study/staff-picks"
         },
         {
-          "name": "Crazy Sensei",
-          "url": "https://www.crazy-sensei.com/"
+          "name": "GitHub - tmythicator/lichess.el: A minimal Emacs client for the Lichess API · GitHub",
+          "url": "https://github.com/tmythicator/lichess.el"
         },
         {
-          "name": "World Computer Chess Championship - Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/World_Computer_Chess_Championship"
+          "name": "Chess for All Ages: Bags of Loot",
+          "url": "https://chessforallages.blogspot.com/2022/08/bags-of-loot.html"
         },
         {
-          "name": "Top Chess Engine Championship - Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Top_Chess_Engine_Championship"
+          "name": "Stockfish claims its 19th TCEC title, defeating Reckless in the Superfinal – Chessdom",
+          "url": "https://www.chessdom.com/stockfish-claims-its-19th-tcec-title-defeating-reckless-in-the-superfinal/"
+        },
+        {
+          "name": "TCEC Season 16 - Chess Programming Wiki",
+          "url": "https://chessprogramming.org/TCEC_Season_16"
+        },
+        {
+          "name": "2021 – Page 2 – TCEC Bayes Elo",
+          "url": "https://tcecbayeselo.chessdom.org/2021/page/2/"
+        },
+        {
+          "name": "Velvet 4.0.1 vs SlowChess Blitz 2.9 avx2 - TCEC - Archived Game",
+          "url": "https://tcec-chess.com/#div=dfrc1&game=1&season=22"
+        },
+        {
+          "name": "Category:TCEC Season - TCEC wiki",
+          "url": "https://wiki.chessdom.org/Category:TCEC_Season"
         }
       ]
     },
