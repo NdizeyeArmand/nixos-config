@@ -46,6 +46,7 @@
   };
 
   services.blueman.enable = true;
+  services.gvfs.enable = true;
 
   systemd.services.bluetooth-off-on-resume = {
     description = "Turn Bluetooth off after resume";
