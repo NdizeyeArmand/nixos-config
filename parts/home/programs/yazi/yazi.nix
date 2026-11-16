@@ -1,8 +1,21 @@
-{ ... }:
+{ pkgs, ... }:
 {
   programs.yazi = {
     enable = true;
     enableNushellIntegration = false;
+    plugins = {
+      glow = pkgs.yaziPlugins.glow;
+      # prepend_previewers = [
+      #   {
+      #     mime = "text/markdown";
+      #     run = "glow";
+      #   }
+      #   {
+      #     url = "*.md";
+      #     run = "glow";
+      #   }
+      # ];
+    };
     settings = {
       opener = {
         edit = [
@@ -109,19 +122,6 @@
           {
             mime = "audio/*";
             use = "audio";
-          }
-        ];
-      };
-
-      plugin = {
-        prepend_previewers = [
-          {
-            mime = "text/markdown";
-            run = "glow";
-          }
-          {
-            url = "*.md";
-            run = "glow";
           }
         ];
       };

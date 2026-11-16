@@ -298,7 +298,7 @@ in
     };
   };
   
-  xdg.configFile."yazi/plugins/glow.yazi/main.lua".source = ./programs/yazi/glow.lua;
+  # xdg.configFile."yazi/plugins/glow.yazi/main.lua".source = ./programs/yazi/glow.lua;
 
   xdg.configFile."rmpc/themes/catppuccin_macchiato.ron".text = ''
         #![enable(implicit_some)]
