@@ -701,9 +701,9 @@ in
 
       "Helix" = {
         name = "Helix";
-        exec = "hx %F";
+        exec = "foot -- hx %F";
         icon = "helix";
-        mimeType = [ "text/plain" "application/x-nuscript" "application/octet-stream" ];
+        mimeType = [ "text/plain" "text/vnd.typst" "application/x-nuscript" "application/octet-stream" ];
         noDisplay = true;
       };
 
@@ -743,6 +743,7 @@ in
         "x-scheme-handler/unknown" = "firefox.desktop";
         "x-scheme-handler/notes" = "notes-open.desktop";
         "text/plain" = "Helix.desktop";
+        "text/vnd.typst" = "Helix.desktop";
         "application/x-nuscript" = "Helix.desktop";
         "application/octet-stream" = "Helix.desktop";
       };
