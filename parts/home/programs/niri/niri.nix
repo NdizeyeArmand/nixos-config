@@ -211,7 +211,7 @@
         matches = [ { app-id = "^(vlc|mpv)$"; } ];
         opacity = 1.0;
       }
-      # Keep these fully opaque
+      # Spawn floating window with yazi as termfilechooser
       {
         matches = [ { app-id = "yazi-chooser"; } ];
         open-floating = true;

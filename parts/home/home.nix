@@ -739,13 +739,14 @@ in
         "text/html" = "firefox.desktop";
         "x-scheme-handler/http" = "firefox.desktop";
         "x-scheme-handler/https" = "firefox.desktop";
-        "x-scheme-handler/about" = "firefox.desktop";
-        "x-scheme-handler/unknown" = "firefox.desktop";
         "x-scheme-handler/notes" = "notes-open.desktop";
         "text/plain" = "Helix.desktop";
         "text/vnd.typst" = "Helix.desktop";
         "application/x-nuscript" = "Helix.desktop";
-        "application/octet-stream" = "Helix.desktop";
+        "inode/directory" = "nemo.desktop";
+        "image/png" = "swayimg.desktop";
+        "image/jpeg" = "swayimg.desktop";
+        "video/mp4" = "vlc.desktop";
       };
     };
   };
